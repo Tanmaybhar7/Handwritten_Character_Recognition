@@ -1,8 +1,5 @@
-readme_content = """# Project 7: Handwritten Digit and Character Recognition System (InkVision AI)
+Handwritten Digit and Character Recognition System
 
-A hybrid Deep Learning and Transformer OCR pipeline designed to preprocess scanned handwritten forms through noise removal and binarization, segment individual text lines and characters, and accurately classify both isolated alphanumeric characters (`0–9`, `A–Z`) and full-line cursive handwriting for automated form processing.
-
----
 
 ## Student Information
 
@@ -56,14 +53,3 @@ Design and implement an end-to-end handwriting recognition system that:
 * Integrates `microsoft/trocr-large-handwritten` with beam search (`num_beams=4`) to transcribe both cleaned handwritten digit rows (with regex digit-only post-processing) and connected lowercase cursive paragraphs.
 * Exports all recognized rows and lines into `trocr_full_results.csv` and backs up both the model and CSV to Google Drive.
 
----
-
-## Repository Structure
-
-```text
-├── Tanmay_Bhar_Handwritten_Character_Recognition.ipynb   # Main Google Colab notebook
-├── README.md                                             # Project documentation
-├── requirements.txt                                      # Python dependencies
-└── outputs/
-    ├── InkVisionAI_model.keras                           # Trained 36-class CNN model
-    └── trocr_full_results.csv                            # Extracted form transcription results
