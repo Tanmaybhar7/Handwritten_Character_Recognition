@@ -33,23 +33,5 @@ Design and implement an end-to-end handwriting recognition system that:
 * **Form Evaluation Sample:** NIST Special Database 19 (`sd19.jpg`) scanned handwriting form containing both dense handwritten digit grids and a full cursive paragraph.
 
 ---
-
-## System Architecture & Pipeline
-
-### 1. Image Preprocessing & Noise Removal (OpenCV)
-* **Grayscale & Binarization:** Applies Gaussian Adaptive Thresholding (`cv2.adaptiveThreshold`) to handle uneven lighting and thin pen strokes.
-* **Form Border Removal:** Uses morphological opening (`cv2.MORPH_OPEN`) with horizontal `(35×1)` and vertical `(1×25)` rectangular kernels to isolate and subtract printed form lines without damaging handwritten ink.
-
-### 2. Segmentation
-* **Digit Row Banding:** Isolates structured handwritten digit regions on scanned forms.
-* **Horizontal Projection Line Splitting:** Computes row-wise foreground pixel sums (`extract_text_lines`) to automatically detect and crop individual lines of cursive handwriting.
-
-### 3. Custom 36-Class CNN (TensorFlow / Keras)
-* **Architecture:** Three `Conv2D` blocks (`32 → 64 → 128` filters) with `BatchNormalization` and `MaxPooling2D`, followed by `Flatten`, `Dense(128, relu)`, `Dropout(0.3)`, and `Dense(36, softmax)`.
-* **Training Strategy:** Real-time data augmentation (`ImageDataGenerator` with rotation, zoom, and width/height shifts), `EarlyStopping`, and `ReduceLROnPlateau`.
-* **Performance:** Achieves **~91.8% test accuracy** across all 36 alphanumeric classes and saves the trained weights to `InkVisionAI_model.keras`.
-
-### 4. Full-Page Form Transcription (Microsoft TrOCR)
-* Integrates `microsoft/trocr-large-handwritten` with beam search (`num_beams=4`) to transcribe both cleaned handwritten digit rows (with regex digit-only post-processing) and connected lowercase cursive paragraphs.
-* Exports all recognized rows and lines into `trocr_full_results.csv` and backs up both the model and CSV to Google Drive.
+# THANK YOU
 
